@@ -1,69 +1,148 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React from "react";
+import Link from "next/link";
+import { PROJECTS } from "@/data/projects";
+import { useSite } from "@/components/SiteProvider";
+import { UtilityBar } from "@/components/UtilityBar";
+import { PlainTextView } from "@/components/PlainTextView";
+import { HeroSection } from "@/components/HeroSection";
+import { ContactList } from "@/components/ContactList";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Footer } from "@/components/Footer";
+
+export default function HomePage() {
+  const { plainText, layout } = useSite();
+
+  if (plainText) {
+    return (
+      <>
+        <UtilityBar showLayoutToggle={false} />
+        <PlainTextView />
+      </>
+    );
+  }
+
+  const featured = PROJECTS.slice(0, 4);
+  const isSimple = layout === "simple";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="bg-background text-foreground relative flex flex-col items-center overflow-x-clip antialiased transition-colors duration-200">
+      <UtilityBar showLayoutToggle={true} />
+
+      <div
+        data-home-layout="true"
+        className={`relative z-10 flex min-h-svh w-full flex-col ${
+          isSimple ? "max-w-xl lg:max-w-6xl" : "max-w-3xl"
+        }`}
+      >
+        <div
+          className={`relative flex flex-1 flex-col px-5 pt-24 pb-24 md:px-12 md:pt-16 ${
+            isSimple ? "lg:px-10" : ""
+          }`}
+        >
+          <section className="text-muted-foreground relative flex flex-1 flex-col text-[18px] leading-relaxed">
+            <div
+              className={`flex-1 space-y-6 ${
+                isSimple
+                  ? "lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:space-y-0 lg:gap-x-20"
+                  : ""
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <div
+                className={
+                  isSimple
+                    ? "lg:self-start lg:[@media(min-height:40rem)]:sticky lg:[@media(min-height:40rem)]:top-16"
+                    : ""
+                }
+              >
+                <div
+                  className={
+                    isSimple
+                      ? "lg:flex lg:flex-col lg:[@media(min-height:40rem)]:min-h-[calc(100svh/var(--page-zoom)-7.5rem)]"
+                      : ""
+                  }
+                >
+                  <div
+                    className={`max-w-148 space-y-6 ${
+                      isSimple ? "lg:flex-1 lg:flex lg:flex-col" : ""
+                    }`}
+                  >
+                    <HeroSection />
+                    <ContactList />
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                {isSimple && (
+                  <div
+                    role="tablist"
+                    aria-label="Sections"
+                    className="mb-5 flex gap-1"
+                  >
+                    <button
+                      id="tab-projects"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="panel-projects"
+                      className="focus-ring corner-squircle text-foreground bg-foreground/5 cursor-pointer rounded-2xl px-3 py-2 text-sm leading-5 transition-colors duration-(--motion-dur-fast)"
+                    >
+                      Projects
+                    </button>
+                  </div>
+                )}
+
+                <div
+                  id={isSimple ? "panel-projects" : undefined}
+                  role={isSimple ? "tabpanel" : undefined}
+                  aria-labelledby={isSimple ? "tab-projects" : undefined}
+                >
+                  <div
+                    data-projects-grid="home"
+                    data-card-list="true"
+                    className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+                      isSimple ? "lg:grid-cols-1" : ""
+                    }`}
+                  >
+                    {featured.map((project, idx) => (
+                      <ProjectCard
+                        key={project.slug}
+                        project={project}
+                        index={idx}
+                      />
+                    ))}
+                  </div>
+
+                  <Link
+                    href="/projects"
+                    className="squircle focus-ring border-border text-foreground hover:bg-muted/60 mx-auto mt-4 flex h-8 w-fit items-center gap-1.5 border bg-transparent px-3 text-sm transition-colors"
+                  >
+                    <span>See more</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      <Footer />
+    </main>
   );
 }

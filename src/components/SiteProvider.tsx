@@ -43,7 +43,7 @@ const THEME_META: Record<ThemeMode, string> = {
 
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<ThemeMode>("light");
+  const [theme, setTheme] = useState<ThemeMode>("dark");
   const [layout, setLayout] = useState<LayoutMode>("classic");
   const [plainText, setPlainText] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -70,6 +70,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     ) {
       setTheme(savedTheme);
       applyThemeDom(savedTheme);
+    } else {
+      applyThemeDom("dark");
     }
 
     const savedLayout = localStorage.getItem("layout") as LayoutMode | null;

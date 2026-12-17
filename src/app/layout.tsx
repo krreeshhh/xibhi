@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0a0a0a",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,7 +65,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-layout="classic"
-      className={`${inter.variable} ${caveat.variable}`}
+      className={`dark ${inter.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-svh antialiased selection:bg-[#4c7795]/20">

@@ -64,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-layout="simple"
+      data-layout="classic"
       className={`${inter.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >

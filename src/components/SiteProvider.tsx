@@ -44,7 +44,7 @@ const THEME_META: Record<ThemeMode, string> = {
 export function SiteProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [theme, setTheme] = useState<ThemeMode>("light");
-  const [layout, setLayout] = useState<LayoutMode>("simple");
+  const [layout, setLayout] = useState<LayoutMode>("classic");
   const [plainText, setPlainText] = useState(false);
   const [muted, setMuted] = useState(false);
   const [darkHint, setDarkHint] = useState(false);
@@ -77,7 +77,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
       setLayout(savedLayout);
       document.documentElement.dataset.layout = savedLayout;
     } else {
-      document.documentElement.dataset.layout = "simple";
+      document.documentElement.dataset.layout = "classic";
     }
     document.documentElement.dataset.layoutReady = "true";
 
